@@ -106,7 +106,11 @@ th,td{border-bottom:1px solid #eee;padding:10px;text-align:left;vertical-align:t
 <div class="box">
 <h2>📋 Laporan Shift FO</h2>
 <input type="date" id="tgl">
-<select id="shift"><option value="">Pilih Shift</option><option>Pagi (07.00 - 15.00)</option><option>Siang (15.00 - 23.00)</option><option>Malam (23.00 - 07.00)</option></select>
+<select id="shift">
+<option value="">Pilih Shift</option>
+<option value="Pagi">Shift Pagi (07:00-19:00)</option>
+<option value="Malam">Shift Malam (19:00-07:00)</option>
+</select>
 <input id="petugas" placeholder="Nama Petugas FO">
 <input id="ci" type="number" placeholder="Jumlah Check-In">
 <input id="co" type="number" placeholder="Jumlah Check-Out">
