@@ -1,235 +1,183 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FO - Tebet Utara Suites</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FO Hotel - 2 Page</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f1f2f6}
-header{background:#0f172a;color:white;padding:20px 25px;display:flex;justify-content:space-between;align-items:center}
-header span{color:#22c55e}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;padding:20px}
-.card{background:white;padding:20px;border-radius:12px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.card h3{font-size:26px;margin:5px 0}
-.card p{color:#666;font-size:13px}
-.box{background:white;margin:0 20px 20px;padding:20px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-h2{margin-bottom:12px;font-size:18px}
-input,select,textarea{width:100%;padding:10px;margin:6px 0;border:1px solid #ddd;border-radius:8px}
-textarea{height:70px}
-button{width:100%;padding:12px;background:#22c55e;color:white;border:none;border-radius:8px;font-size:15px;cursor:pointer;font-weight:bold;margin-top:5px}
-.btn2{background:#0f172a}.btn3{background:#f59e0b}.btnDel{background:#ef4444;padding:6px}.btnStruk{background:#2563eb;padding:6px;margin-top:4px}
-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
-th,td{border-bottom:1px solid #eee;padding:10px;text-align:left;vertical-align:top}
-.badge{padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
-.transit{background:#dbeafe;color:#1e40af}.exec{background:#dcfce7;color:#166534}.suite{background:#fef3c7;color:#92400e}
-.laporan{border:1px solid #eee;border-radius:10px;padding:15px;margin-top:12px;background:#fafafa}
-.info{background:#eff6ff;padding:12px;border-radius:8px;font-size:14px;margin-top:8px;line-height:1.6}
-.harga-box{background:#dcfce7;padding:12px;border-radius:8px;font-weight:bold;text-align:center;font-size:16px;margin-top:8px;line-height:1.5}
-.qris-note{background:#fff7ed;border:1px solid #fdba74;padding:10px;border-radius:8px;font-size:13px;margin-top:8px;color:#9a3412}
-/* STRUK */
-#strukOverlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99;justify-content:center;align-items:flex-start;padding:20px;overflow:auto}
-#struk{background:white;width:100%;max-width:380px;margin:auto;padding:25px;border-radius:12px;font-size:14px;line-height:1.6}
-#struk h2{text-align:center;margin-bottom:2px}
-#struk .center{text-align:center;color:#666;font-size:12px}
-#struk hr{border:1px dashed #ccc;margin:12px 0}
-#struk .row{display:flex;justify-content:space-between;margin:4px 0}
-#struk .total{font-weight:bold;font-size:17px;border-top:2px solid #111;padding-top:8px}
-#struk .ttd{margin-top:25px;display:flex;justify-content:space-between;text-align:center;font-size:12px}
-@media(max-width:600px){.cards{grid-template-columns:repeat(2,1fr)}}
-@media print{
-  body *{visibility:hidden}
-  #strukOverlay{display:block!important;position:static;background:white;padding:0}
-  #struk, #struk *{visibility:visible}
-  #struk{box-shadow:none;max-width:100%;border-radius:0}
-  #btnTutupStruk, #btnPrintStruk{display:none!important}
-}
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#eef2f7;padding:12px}
+.header{background:#1e3a5f;color:#fff;padding:16px;border-radius:12px;text-align:center}
+.header h1{margin:0;font-size:22px}.header p{margin:4px 0 0;opacity:.8;font-size:12px}
+.nav{display:flex;gap:10px;margin:12px 0}
+.nav button{flex:1;padding:12px;border:0;border-radius:10px;font-weight:700;cursor:pointer}
+.nav .on{background:#1e3a5f;color:#fff}.nav .off{background:#fff}
+.cards{display:flex;gap:10px;margin:0 0 12px}
+.card{flex:1;background:#fff;padding:12px;border-radius:12px;text-align:center}
+.card b{font-size:24px;display:block}.card span{font-size:11px;color:#666}
+.box{background:#fff;padding:14px;border-radius:12px;margin-bottom:12px}
+.box h3{margin:0 0 10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:8px;border-bottom:1px solid #eee;text-align:left}
+input,select{width:100%;padding:10px;margin:6px 0;border:1px solid #ddd;border-radius:8px}
+button{cursor:pointer}
+.btn{border:0;padding:11px;border-radius:10px;font-weight:700;color:#fff;width:100%}
+.b1{background:#2563eb}.b2{background:#f59e0b}.b3{background:#16a34a}.b4{background:#7c3aed}
+.btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.btns button{border:0;padding:11px;border-radius:10px;font-weight:700;color:#fff}
+.room{display:flex;justify-content:space-between;align-items:center;padding:10px;border:1px solid #eee;border-radius:10px;margin-bottom:8px}
+.badge{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.ready{background:#dcfce7;color:#166534}.isi{background:#ffe4e6;color:#991b1b}
+.small{font-size:12px;color:#666}.hidden{display:none}
+.tabs{display:flex;gap:8px;margin-bottom:10px}
+.tabs button{flex:1;padding:9px;border:1px solid #ddd;background:#fff;border-radius:8px;font-weight:700}
+.tabs button.on{background:#1e3a5f;color:#fff}
 </style>
 </head>
 <body>
+<div class="header"><h1>🏨 FRONT OFFICE</h1><p>Pagi 07:00-19:00 • Malam 19:00-07:00 • Shift 12 Jam</p></div>
 
-<header>
-<div><h2>FO <span>Tebet Utara Suites</span></h2><small>Front Office Dashboard</small></div>
-<div id="jam" style="font-weight:bold"></div>
-</header>
+<div class="nav">
+<button id="nav1" class="on" onclick="page(1)">📄 Page 1 - FO</button>
+<button id="nav2" class="off" onclick="page(2)">📊 Page 2 - Allotment & Tamu</button>
+</div>
 
+<!-- PAGE 1 -->
+<div id="p1">
 <div class="cards">
-<div class="card"><p>Kamar Terisi</p><h3 id="cTerisi">0</h3></div>
-<div class="card"><p>Kamar Ready</p><h3 id="cReady">0</h3></div>
-<div class="card"><p>Total Tamu</p><h3 id="cTamu">0</h3></div>
-<div class="card"><p>Omset Hari Ini</p><h3 id="cOmset">Rp 0</h3></div>
+<div class="card"><b id="isi" style="color:#e11d48">0</b><span>Kamar Terisi</span></div>
+<div class="card"><b id="ready" style="color:#16a34a">6</b><span>Kamar Ready</span></div>
+<div class="card"><b id="totalAllot">6</b><span>Total Allotment</span></div>
 </div>
-
-<div class="box">
-<h2>💰 Daftar Harga - Tebet Utara Suites</h2>
-<table>
-<tr><th>Tipe</th><th>Durasi</th><th>Normal</th><th>QRIS (+10%)</th></tr>
-<tr><td><span class="badge transit">TRANSIT 1 JAM</span></td><td>1 Jam</td><td><b>Rp 125.000</b></td><td><b>Rp 137.500</b></td></tr>
-<tr><td><span class="badge transit">TRANSIT 2 JAM</span></td><td>2 Jam</td><td><b>Rp 150.000</b></td><td><b>Rp 165.000</b></td></tr>
-<tr><td><span class="badge transit">TRANSIT 3 JAM</span></td><td>3 Jam</td><td><b>Rp 200.000</b></td><td><b>Rp 220.000</b></td></tr>
-<tr><td><span class="badge transit">TRANSIT 4 JAM</span></td><td>4 Jam</td><td><b>Rp 230.000</b></td><td><b>Rp 253.000</b></td></tr>
-<tr><td><span class="badge transit">TRANSIT 6 JAM</span></td><td>6 Jam</td><td><b>Rp 250.000</b></td><td><b>Rp 275.000</b></td></tr>
-<tr><td><span class="badge transit">TRANSIT 12 JAM</span></td><td>12 Jam</td><td><b>Rp 300.000</b></td><td><b>Rp 330.000</b></td></tr>
-<tr><td><span class="badge exec">EXECUTIVE</span></td><td>14:00 - 12:00</td><td><b>Rp 300.000</b></td><td><b>Rp 330.000</b></td></tr>
-<tr><td><span class="badge suite">SUITES</span></td><td>14:00 - 12:00</td><td><b>Rp 400.000</b></td><td><b>Rp 440.000</b></td></tr>
-</table>
-<div class="qris-note">⚠️ <b>Ketentuan:</b> Pembayaran via <b>QRIS dikenakan biaya tambahan 10%</b>. Cash / Transfer / Debit harga normal.</div>
+<div class="btns">
+<button class="b1" onclick="show('checkin')">➕ Check-in</button>
+<button class="b2" onclick="show('kamar')">🛏️ Kamar</button>
+<button class="b3" onclick="show('laporan')">📋 Laporan</button>
 </div>
-
-<div class="box">
-<h2>📝 Check-In Tamu Baru</h2>
+<div id="checkin" class="box">
+<h3>Check-in Tamu</h3>
 <input id="nama" placeholder="Nama Tamu">
-<input id="ktp" placeholder="No KTP / ID">
-<select id="kamar"><option value="">Pilih No Kamar</option><option>101</option><option>102</option><option>103</option><option>201</option><option>202</option><option>301 - Suites</option></select>
-<select id="tipe" onchange="updateTipe()">
-<option value="">Pilih Tipe Kamar</option>
-<option value="Transit 1 Jam|1|transit|125000">Transit 1 Jam - Rp 125.000</option>
-<option value="Transit 2 Jam|2|transit|150000">Transit 2 Jam - Rp 150.000</option>
-<option value="Transit 3 Jam|3|transit|200000">Transit 3 Jam - Rp 200.000</option>
-<option value="Transit 4 Jam|4|transit|230000">Transit 4 Jam - Rp 230.000</option>
-<option value="Transit 6 Jam|6|transit|250000">Transit 6 Jam - Rp 250.000</option>
-<option value="Transit 12 Jam|12|transit|300000">Transit 12 Jam - Rp 300.000</option>
-<option value="Executive 14:00-12:00|22|full|300000">Executive 14:00-12:00 - Rp 300.000</option>
-<option value="Suites 14:00-12:00|22|full|400000">Suites 14:00-12:00 - Rp 400.000</option>
+<input id="nokamar" placeholder="No Kamar (101 dst)" type="number">
+<select id="paket">
+<option value="125000">Transit 1 Jam - Rp 125.000</option>
+<option value="160000">Transit 2 Jam - Rp 160.000</option>
+<option value="205000">Transit 3 Jam - Rp 205.000</option>
+<option value="305000">Fullday - Rp 305.000</option>
 </select>
-<select id="bayar" onchange="updateTipe()"><option value="">Metode Bayar</option><option>Cash</option><option>QRIS (+10%)</option><option>Transfer</option><option>Debit</option></select>
-<div id="infoCheckout" class="info" style="display:none"></div>
-<div id="hargaBox" class="harga-box" style="display:none"></div>
-<button onclick="checkin()">CHECK-IN + CETAK STRUK</button>
+<button class="btn b1" onclick="checkin()">Simpan Check-in</button>
 </div>
-
-<div class="box">
-<h2>📋 Daftar Tamu Aktif</h2>
-<table><thead><tr><th>Nama / KTP</th><th>Kamar</th><th>Tipe</th><th>Check-In</th><th>Check-Out</th><th>Harga / Bayar</th><th>Aksi</th></tr></thead><tbody id="listTamu"></tbody></table>
-</div>
-
-<div class="box">
-<h2>📋 Laporan Shift FO</h2>
-<input type="date" id="tgl">
-<select id="shift">
-<option value="">Pilih Shift</option>
-<option value="Pagi">Shift Pagi (07:00-19:00)</option>
-<option value="Malam">Shift Malam (19:00-07:00)</option>
-</select>
+<div id="kamar" class="box hidden"><h3>Daftar Kamar</h3><div id="listKamar"></div></div>
+<div id="laporan" class="box hidden">
+<h3>Laporan Shift FO</h3>
+<select id="shift"><option value="">Pilih Shift</option><option>Shift Pagi (07:00-19:00)</option><option>Shift Malam (19:00-07:00)</option></select>
 <input id="petugas" placeholder="Nama Petugas FO">
-<input id="ci" type="number" placeholder="Jumlah Check-In">
-<input id="co" type="number" placeholder="Jumlah Check-Out">
-<input id="uang" placeholder="Total Uang Masuk (Rp)">
-<textarea id="kejadian" placeholder="Kejadian / Masalah selama shift..."></textarea>
-<textarea id="pesan" placeholder="Pesan untuk shift berikutnya..."></textarea>
-<button onclick="simpanLaporan()">SIMPAN LAPORAN SHIFT</button>
-<button class="btn2" onclick="window.print()">🖨️ PRINT LAPORAN</button>
-<button class="btn3" onclick="downloadLaporan()">⬇️ DOWNLOAD TXT</button>
-<div id="listLaporan"></div>
+<input id="kasAwal" placeholder="Kas Awal (Rp)" type="number">
+<input id="kasAkhir" placeholder="Kas Akhir (Rp)" type="number">
+<button class="btn b3" onclick="laporan()">Simpan Laporan</button><p id="hasilLaporan" class="small"></p>
+</div>
+<div class="box"><h3>Daftar Harga</h3><table><tr><th>Paket</th><th>Harga</th></tr><tr><td>Transit 1 Jam</td><td>Rp 125.000</td></tr><tr><td>Transit 2 Jam</td><td>Rp 160.000</td></tr><tr><td>Transit 3 Jam</td><td>Rp 205.000</td></tr><tr><td>Fullday</td><td>Rp 305.000</td></tr></table></div>
 </div>
 
-<!-- STRUK KWITANSI -->
-<div id="strukOverlay">
-<div id="struk">
-<h2>TEBET UTARA SUITES</h2>
-<p class="center">Jl. Tebet Utara - Jakarta Selatan<br>KWITANSI / STRUK CHECK-IN</p>
-<hr>
-<div class="row"><span>No. Struk</span><b id="sNo">-</b></div>
-<div class="row"><span>Tanggal</span><span id="sTgl">-</span></div>
-<div class="row"><span>Nama Tamu</span><b id="sNama">-</b></div>
-<div class="row"><span>No. KTP / ID</span><span id="sKtp">-</span></div>
-<div class="row"><span>No. Kamar</span><b id="sKamar">-</b></div>
-<div class="row"><span>Tipe Kamar</span><span id="sTipe">-</span></div>
-<div class="row"><span>Check-In</span><span id="sIn">-</span></div>
-<div class="row"><span>Check-Out</span><span id="sOut">-</span></div>
-<hr>
-<div class="row"><span>Harga Dasar</span><span id="sDasar">-</span></div>
-<div class="row" id="rowFee"><span>Biaya QRIS 10%</span><span id="sFee">-</span></div>
-<div class="row"><span>Metode Bayar</span><span id="sBayar">-</span></div>
-<div class="row total"><span>TOTAL BAYAR</span><span id="sTotal">-</span></div>
-<hr>
-<p class="center">* Pembayaran QRIS dikenakan biaya tambahan 10%<br>Terima kasih atas kunjungan Anda<br>Selamat beristirahat 🙏</p>
-<div class="ttd"><div>Tamu<br><br><br>( __________ )</div><div>Front Office<br><br><br>( __________ )</div></div>
-<button id="btnPrintStruk" onclick="window.print()" style="background:#0f172a">🖨️ PRINT STRUK INI</button>
-<button id="btnTutupStruk" onclick="tutupStruk()" style="background:#ef4444">TUTUP</button>
+<!-- PAGE 2 -->
+<div id="p2" class="hidden">
+<div class="box">
+<h3>➕ Tambah Allotment Kamar</h3>
+<input id="aTipe" placeholder="Tipe Kamar - cth: Deluxe / Standard / Suite">
+<input id="aJumlah" type="number" placeholder="Jumlah Kamar - cth: 5">
+<input id="aHarga" type="number" placeholder="Harga / Malam - cth: 305000">
+<input id="aKet" placeholder="Keterangan - cth: Untuk Traveloka / Walk-in">
+<button class="btn b4" onclick="tambahAllot()">Tambah Allotment</button>
+</div>
+<div class="box"><h3>📦 Daftar Allotment</h3><div id="listAllot"></div></div>
+<div class="box">
+<h3>👥 Daftar Tamu Aktif</h3>
+<div class="tabs">
+<button id="tSemua" class="on" onclick="filterTamu('semua')">Semua</button>
+<button id="tMinggu" onclick="filterTamu('minggu')">Mingguan</button>
+<button id="tBulan" onclick="filterTamu('bulan')">Bulanan</button>
+</div>
+<p class="small" id="infoTamu">Total tamu aktif: 0</p>
+<table><tr><th>Nama</th><th>Kamar</th><th>Paket</th><th>Tanggal</th><th>Aksi</th></tr><tbody id="listTamu"></tbody></table>
 </div>
 </div>
 
 <script>
-let tamu = JSON.parse(localStorage.getItem('tamuFO') || '[]');
-let laporan = JSON.parse(localStorage.getItem('laporanFO') || '[]');
-document.getElementById('tgl').value = new Date().toISOString().slice(0,10);
-const TOTAL_KAMAR = 6;
-
-function hitungCheckout(jam, jenis){
-  let now = new Date();
-  if(jenis === 'full'){ let out = new Date(now); out.setDate(out.getDate()+1); out.setHours(12,0,0,0); return out; }
-  return new Date(now.getTime() + jam*60*60*1000);
+let kamar={101:null,102:null,103:null,104:null,105:null,106:null};
+let allot=[{tipe:'Standard',jumlah:6,harga:305000,ket:'Allotment Awal'}];
+let tamuList=[]; // {nama,no,paket,tanggal}
+let filter='semua';
+function page(n){
+document.getElementById('p1').classList.toggle('hidden',n!==1);
+document.getElementById('p2').classList.toggle('hidden',n!==2);
+document.getElementById('nav1').className=n===1?'on':'off';
+document.getElementById('nav2').className=n===2?'on':'off';
+if(n===2){renderAllot();renderTamu();}
 }
-function hitungHarga(dasar, bayar){
-  if(bayar && bayar.includes('QRIS')){ let fee=Math.round(dasar*0.10); return {total:dasar+fee, fee, dasar}; }
-  return {total:dasar, fee:0, dasar};
-}
-function updateTipe(){
-  let v=document.getElementById('tipe').value; let bayar=document.getElementById('bayar').value;
-  if(!v){document.getElementById('infoCheckout').style.display='none';document.getElementById('hargaBox').style.display='none';return;}
-  let p=v.split('|'); let jam=parseInt(p[1]); let jenis=p[2]; let dasar=parseInt(p[3]);
-  let h=hitungHarga(dasar, bayar); let now=new Date(); let out=hitungCheckout(jam, jenis);
-  document.getElementById('infoCheckout').style.display='block';
-  document.getElementById('infoCheckout').innerHTML=`Check-In: <b>${now.toLocaleString('id-ID')}</b><br>Check-Out: <b>${out.toLocaleString('id-ID')}</b>`;
-  document.getElementById('hargaBox').style.display='block';
-  if(h.fee>0){ document.getElementById('hargaBox').innerHTML=`Harga Dasar: Rp ${h.dasar.toLocaleString('id-ID')}<br>Biaya QRIS 10%: + Rp ${h.fee.toLocaleString('id-ID')}<br><span style="font-size:20px">TOTAL: Rp ${h.total.toLocaleString('id-ID')}</span>`; }
-  else { document.getElementById('hargaBox').innerHTML=`TOTAL: Rp ${h.total.toLocaleString('id-ID')}` + (bayar?`<br><small>${bayar} - Tanpa Biaya Tambahan</small>`:`<br><small>Pilih metode bayar, QRIS +10%</small>`); }
-}
+function show(id){['checkin','kamar','laporan'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');render();}
 function render(){
-  let list=document.getElementById('listTamu'); list.innerHTML=''; let omset=0;
-  tamu.forEach((t,i)=>{
-    omset+=parseInt(t.harga||0);
-    let cls=t.tipe.includes('Transit')?'transit':t.tipe.includes('Executive')?'exec':'suite';
-    let feeTxt = t.fee>0 ? `<br><small>Fee QRIS Rp ${Number(t.fee).toLocaleString('id-ID')}</small>` : '';
-    list.innerHTML+=`<tr><td><b>${t.nama}</b><br><small>${t.ktp||'-'}</small></td><td>${t.kamar}</td><td><span class="badge ${cls}">${t.tipe}</span></td><td>${t.checkin}</td><td>${t.checkout}</td><td>Rp ${Number(t.harga||0).toLocaleString('id-ID')}<br><small>${t.bayar||''}</small>${feeTxt}</td><td><button class="btnStruk" onclick="tampilStruk(${i})">🧾 Struk</button><button class="btnDel" onclick="checkout(${i})">Check-Out</button></td></tr>`;
-  });
-  document.getElementById('cTerisi').innerText=tamu.length;
-  document.getElementById('cReady').innerText=TOTAL_KAMAR-tamu.length;
-  document.getElementById('cTamu').innerText=tamu.length;
-  document.getElementById('cOmset').innerText='Rp '+omset.toLocaleString('id-ID');
-  let ll=document.getElementById('listLaporan'); ll.innerHTML='<h3 style="margin-top:20px">Riwayat Laporan:</h3>';
-  laporan.slice().reverse().forEach((l,i)=>{ let idx=laporan.length-1-i; ll.innerHTML+=`<div class="laporan"><b>📅 ${l.tgl} | ${l.shift} | ${l.petugas}</b><br>CI: ${l.ci} | CO: ${l.co} | Uang: Rp ${l.uang}<br><b>Kejadian:</b> ${l.kejadian}<br><b>Pesan:</b> ${l.pesan}<br><button class="btnDel" onclick="hapusLaporan(${idx})">Hapus</button></div>`; });
+let list=document.getElementById('listKamar');list.innerHTML='';let terisi=0;
+for(let no in kamar){let t=kamar[no];if(t)terisi++;
+list.innerHTML+=`<div class="room"><div><b>Kamar ${no}</b><br><span class="small">${t?t.nama+' - '+t.paket:'Ready'}</span></div><div><span class="badge ${t?'isi':'ready'}">${t?'TERISI':'READY'}</span>${t?`<button onclick="checkout(${no})" style="background:#e11d48;color:#fff;border:0;padding:6px 10px;border-radius:8px;margin-left:5px">Out</button>`:''}</div></div>`;}
+document.getElementById('isi').innerText=terisi;
+document.getElementById('ready').innerText=Object.keys(kamar).length-terisi;
+document.getElementById('totalAllot').innerText=allot.reduce((a,b)=>a+b.jumlah,0);
 }
 function checkin(){
-  let nama=document.getElementById('nama').value, ktp=document.getElementById('ktp').value, kamar=document.getElementById('kamar').value, tipeVal=document.getElementById('tipe').value, bayar=document.getElementById('bayar').value;
-  if(!nama||!kamar||!tipeVal||!bayar){alert('Isi Nama, Kamar, Tipe & Metode Bayar dulu lek!');return;}
-  let p=tipeVal.split('|'); let tipe=p[0]; let jam=parseInt(p[1]); let jenis=p[2]; let dasar=parseInt(p[3]);
-  let h=hitungHarga(dasar, bayar); let now=new Date(); let out=hitungCheckout(jam, jenis);
-  let data={nama,ktp,kamar,tipe,harga:h.total,fee:h.fee,dasar:h.dasar,bayar,checkin:now.toLocaleString('id-ID'),checkout:out.toLocaleString('id-ID'),no:'TUS-'+Date.now().toString().slice(-6)};
-  tamu.push(data); localStorage.setItem('tamuFO',JSON.stringify(tamu));
-  document.getElementById('nama').value='';document.getElementById('ktp').value='';
-  document.getElementById('uang').value = tamu.reduce((a,b)=>a+parseInt(b.harga||0),0);
-  render(); tampilStruk(tamu.length-1);
-}
-function tampilStruk(i){
-  let t=tamu[i]; if(!t) return;
-  document.getElementById('sNo').innerText=t.no||'-';
-  document.getElementById('sTgl').innerText=t.checkin;
-  document.getElementById('sNama').innerText=t.nama;
-  document.getElementById('sKtp').innerText=t.ktp||'-';
-  document.getElementById('sKamar').innerText=t.kamar;
-  document.getElementById('sTipe').innerText=t.tipe;
-  document.getElementById('sIn').innerText=t.checkin;
-  document.getElementById('sOut').innerText=t.checkout;
-  document.getElementById('sDasar').innerText='Rp '+(t.dasar||t.harga).toLocaleString('id-ID');
-  document.getElementById('sFee').innerText='Rp '+(t.fee||0).toLocaleString('id-ID');
-  document.getElementById('rowFee').style.display = (t.fee>0)?'flex':'none';
-  document.getElementById('sBayar').innerText=t.bayar;
-  document.getElementById('sTotal').innerText='Rp '+Number(t.harga).toLocaleString('id-ID');
-  document.getElementById('strukOverlay').style.display='flex';
-}
-function tutupStruk(){ document.getElementById('strukOverlay').style.display='none'; }
-function checkout(i){ if(confirm('Yakin Check-Out?')){tamu.splice(i,1);localStorage.setItem('tamuFO',JSON.stringify(tamu));render();} }
-function simpanLaporan(){
-  let data={tgl:document.getElementById('tgl').value, shift:document.getElementById('shift').value, petugas:document.getElementById('petugas').value, ci:document.getElementById('ci').value||0, co:document.getElementById('co').value||0, uang:document.getElementById('uang').value||'0', kejadian:document.getElementById('kejadian').value||'-', pesan:document.getElementById('pesan').value||'-'};
-  if(!data.shift||!data.petugas){alert('Isi Shift & Petugas dulu!');return;}
-  laporan.push(data); localStorage.setItem('laporanFO',JSON.stringify(laporan)); render(); alert('Laporan tersimpan!');
-}
-function hapusLaporan(i){ if(confirm('Hapus?')){laporan.splice(i,1);localStorage.setItem('laporanFO',JSON.stringify(laporan));render();} }
-function downloadLaporan(){ let teks="LAPORAN SHIFT FO - TEBET UTARA SUITES\n\n"; laporan.forEach(l=>{ teks+=`${l.tgl} | ${l.shift} | ${l.petugas} | CI:${l.ci} CO:${l.co} Uang:${l.uang}\nKejadian:${l.kejadian}\nPesan:${l.pesan}\n---\n`; }); let a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([teks],{type:'text/plain'})); a.download='laporan-shift-fo.txt'; a.click(); }
-setInterval(()=>{document.getElementById('jam').innerText=new Date().toLocaleString('id-ID')},1000);
+let nama=document.getElementById('nama').value.trim();
+let no=document.getElementById('nokamar').value;
+let paket=document.getElementById('paket');let harga=paket.value;let namaPaket=paket.options[paket.selectedIndex].text;
+if(!nama||!no||!kamar.hasOwnProperty(no)){alert('Isi nama & No Kamar sing bener!');return;}
+if(kamar[no]){alert('Kamar wes terisi!');return;}
+let tgl=new Date();
+kamar[no]={nama,harga,paket:namaPaket};
+tamuList.push({nama,no,paket:namaPaket,tanggal:tgl, harga});
+alert('Check-in berhasil: '+nama+' Kamar '+no);
+document.getElementById('nama').value='';document.getElementById('nokamar').value='';
 render();
-</script>
-</body>
-</html>
+}
+function checkout(no){if(confirm('Check-out Kamar '+no+' ?')){kamar[no]=null;render();}}
+function laporan(){
+let s=document.getElementById('shift').value;let p=document.getElementById('petugas').value;
+if(!s||!p){alert('Pilih Shift & isi nama petugas!');return;}
+let terisi=Object.values(kamar).filter(x=>x).length;
+document.getElementById('hasilLaporan').innerHTML=`<b>Tersimpan</b><br>${s}<br>Petugas: ${p}<br>Terisi: ${terisi} | Ready: ${Object.keys(kamar).length-terisi}`;
+alert('Laporan '+s+' tersimpan!');
+}
+function tambahAllot(){
+let tipe=document.getElementById('aTipe').value.trim();
+let jumlah=parseInt(document.getElementById('aJumlah').value);
+let harga=parseInt(document.getElementById('aHarga').value||0);
+let ket=document.getElementById('aKet').value.trim();
+if(!tipe||!jumlah){alert('Isi Tipe & Jumlah kamar!');return;}
+allot.push({tipe,jumlah,harga,ket});
+let start=Object.keys(kamar).length+101;
+for(let i=0;i<jumlah;i++){let no=start+i;if(!kamar[no])kamar[no]=null;}
+alert('Allotment '+tipe+' ('+jumlah+' kamar) ditambahkan!');
+document.getElementById('aTipe').value='';document.getElementById('aJumlah').value='';document.getElementById('aHarga').value='';document.getElementById('aKet').value='';
+render();renderAllot();
+}
+function renderAllot(){
+let el=document.getElementById('listAllot');el.innerHTML='';
+if(!allot.length)el.innerHTML='<p class="small">Belum ada allotment</p>';
+allot.forEach((a,i)=>{el.innerHTML+=`<div class="room"><div><b>${a.tipe}</b><br><span class="small">${a.jumlah} Kamar • Rp ${Number(a.harga).toLocaleString('id-ID')} • ${a.ket||'-'}</span></div><button onclick="hapusAllot(${i})" style="background:#e11d48;color:#fff;border:0;padding:6px 10px;border-radius:8px">Hapus</button></div>`;});
+}
+function hapusAllot(i){if(confirm('Hapus allotment ini?')){allot.splice(i,1);render();renderAllot();}}
+function filterTamu(f){
+filter=f;
+['tSemua','tMinggu','tBulan'].forEach(id=>document.getElementById(id).classList.remove('on'));
+document.getElementById(f==='semua'?'tSemua':f==='minggu'?'tMinggu':'tBulan').classList.add('on');
+renderTamu();
+}
+function renderTamu(){
+let now=new Date();let list=tamuList.filter(t=>{
+// Tamu aktif = masih di kamar
+if(!kamar[t.no]||kamar[t.no].nama!==t.nama) return false;
+if(filter==='semua')return true;
+if(filter==='minggu'){let diff=(now-t.tanggal)/(1000*60*60*24);return diff<=7;}
+if(filter==='bulan'){return t.tanggal.getMonth()===now.getMonth()&&t.tanggal.getFullYear()===now.getFullYear();}
+return true;
+});
+let tbody=document.getElementById('listTamu');tbody.innerHTML='';
+if(!list.length)tbody.innerHTML='<tr><td colspan="5" style="text-align:center">Belum ada tamu aktif</td></tr>';
+list.forEach((t,i)=>{
+let tgl=t.tanggal.toLocaleDateString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+tbody.innerHTML+=`<tr><td>${t.nama}</td><td>${t.no}</td><td>${t.paket}</td><td>${tgl}</td><td><button onclick="checkout(${t.no});renderT
